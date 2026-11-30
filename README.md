@@ -66,6 +66,12 @@ Addresses, the render-size settings and other notes are in [FINDINGS.md](FINDING
 
 The game decides whether RTGI runs by reading one byte (app+0x53c20b0). It reads it in 10 places, all `cmp byte [rip+flag], imm8`, and never writes it directly. The patch points each of those reads at a constant zero byte in read-only data (app+0x1a4e666), so the game always sees RTGI as off. The memory check is at app+0x13ee3e0. It asks for 364 MB, or 397 MB when a second flag at app+0x464a5e4 is set, which is probably the PS5 Pro mode.
 
+## Save file: after The Snake
+
+[`saves/02.002-after-the-snake/`](saves/02.002-after-the-snake) is an AnyPS5 / AnyKyty save for game version **02.002.000**, from after The Snake fight, while exploring Ezo. About 4.5 hours in, Casual difficulty. It's there so you can test a later scene than the opening and The Snake, with more open world, towns and NPCs.
+
+To use it, back up your own save first. Then copy the `_sd` and `_sd_mem` folders into your runtime folder (next to the converted executable), replacing what's there. The newest slot is the autosave. It holds no account data: the emulator reports the user name "Player".
+
 ## Credits
 
 - The 1080p output sites for AnyPS5 are shahulmubeen-a's 02.002 relinker patch.
